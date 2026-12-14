@@ -17,7 +17,7 @@ portable, and honest about what it does.**
 
 *Deepseek - Tester, fix provider*
 
-*Version: Thu Nov 12 18:54:07 2026*
+*Version: Thu Nov 15 01:06:57 2026*
 
 *License: BSD-3-Clause*</h3>
 
@@ -438,11 +438,10 @@ immediately. A graceful-shutdown handler is not yet implemented.
 4096 bytes. Requests with large headers or bodies will not be fully
 read, but since the server does not parse bodies, this is only a
 compliance concern, not a security one.
-- **`listen(2)` after privilege drop.** The current `infdev` build
-calls `listen()` after `drop_privileges()`. This is fine on FreeBSD
-and Linux (listen on an already-bound socket does not require
-privileges), but a future revision may move `listen()` before the
-drop for maximum portability.
+- **`listen(2)` after privilege drop.** The current build calls `listen()`
+after `drop_privileges()`. This is fine on FreeBSD and Linux (listen on
+an already-bound socket does not require privileges), but a future
+revision may move `listen()` before the drop for maximum portability.
 
 ---
 
@@ -472,19 +471,19 @@ loop runs. The `pthread` API used is fully POSIX.
 
 ### Linux
 
-```
+``` sh
 cc -O2 -pthread -D_POSIX_C_SOURCE=200809L rservd.c -o rservd
 ```
 
 Or, with the Makefile:
 
-```
+``` sh
 gmake
 ```
 
 ### Termux (Android)
 
-```
+``` sh
 pkg install clang make
 gmake
 ./rservd -p 8080 -u
@@ -495,7 +494,7 @@ binding to privileged ports and does not have a `www` user.
 
 ### macOS
 
-```
+``` sh
 cc -O2 -pthread rservd.c -o rservd
 ```
 
