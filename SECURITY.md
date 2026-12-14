@@ -48,8 +48,8 @@ In admin mode (`-u` not set):
 1. `socket()` — allocate the listener.
 2. `bind()` — bind to the (possibly privileged) port **as root**.
 3. `pathgen()` — create `/etc/rserv/www` if it doesn't exist.
-4. `listen()` — start accepting.
-5. `drop_privileges("www")` — **immediately after bind**.
+4. `drop_privileges("www")` — **immediately after bind**.
+5. `listen()` — start accepting.
 6. `accept()` loop — every request handled as `www`.
 
 If the server is compromised after step 5, the attacker inherits `www`
@@ -60,6 +60,10 @@ spawn setuid-root helpers.
 `drop_privileges()` also calls `setuid(0)` afterwards to verify the drop
 actually took. If `setuid(0)` succeeds — the process aborts with a
 critical error. This catches broken kernels or misconfigured containers.
+
+`setuid(0)` succeeds — a critical error is printed, but the process keeps
+running. This catches broken kernels or misconfigured containers, at the 
+cost of not failing closed.
 
 ## 📂 Filesystem Isolation — Three Checks
 
@@ -104,7 +108,7 @@ recursive crawlers to *see* the directory navigation links but not
 follow them — so `wget -r` on a directory containing autoindex works
 without entering infinite recursion.
 
-## ⚠️ Known Limitations (Infdev)
+## ⚠️ Known Limitations (16 Alpha)
 
 The following are **not** implemented and should be treated as open
 attack surfaces by anyone deploying rservd in production:
