@@ -314,12 +314,11 @@ request time from `uname(2)` and from the `poweredlink` variable that
 
 What appears on the page:
 
-- Kernel name (from `uname(2).sysname`)
-- A "powered by" image — FreeBSD's powerlogo or Wikipedia's Linux icon
-- Architecture (from `uname(2).machine`)
+- Kernel: sysname + release
+- Architecture: machine
+- Rservd: Version
 
-The page also has a "Rservd" button that opens `kernelflare.c-om.net` in
-a popup — this is the KernelFlare project page.
+Footer: "Served by Rservd, powered by BSD-name", contact: mailto:kernelflare@gmail.com
 
 ### `/about:test`
 
@@ -354,7 +353,7 @@ find any files if the links were scripted.
 
 ## MIME types
 
-257 entries. Lookup is bsearch over a table sorted by extension, comparison via strcasecmp.
+256 entries (+ NULL). Lookup is bsearch over a table sorted by extension, comparison via strcasecmp.
 .vbox precedes .vbox-prev. Unknown extensions fall back to application/octet-stream.
 Text types carry charset=utf-8 (text/yaml, not application/yaml — for older browsers).
 
@@ -392,8 +391,8 @@ Hazard: This is the same
 principle as a login screen saying "wrong username or password" —
 it does not tell an attacker which part of the attempt was correct.
 
-- **Errors do not leak information.** 403, 404, and (planned) 405 all
-return fixed content that does not distinguish "file does not exist"
+- **Errors do not leak information.** 403, 404, 405, and 503 all return
+fixed content that does not distinguish "file does not exist"
 from "file exists but you can't see it".
 - **Read-only by design.** The server has no upload path. There is no
 code path that writes to the filesystem.
@@ -433,9 +432,6 @@ scripts are not run.
 - **No keep-alive.** Every response closes the connection. This is a
 trade-off — it eliminates one class of resource exhaustion at the
 cost of per-request connection overhead.
-- **No method filtering (yet).** As noted above, `POST` and other
-methods are currently routed as if they were `GET`. This will be
-fixed.
 - **No signal handling.** `SIGINT` and `SIGTERM` terminate the process
 immediately. A graceful-shutdown handler is not yet implemented.
 - **Single-`read` request parsing.** Requests are parsed from the first
