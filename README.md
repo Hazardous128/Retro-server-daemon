@@ -1,6 +1,6 @@
 <img width="64" height="64" alt="rservd" src="https://github.com/user-attachments/assets/eee9de7b-936a-4ac4-b02a-eda8cb174aa8"/>
 
-# rservd - infdev 
+# Rservd - Alpha 
 
 **A single-file HTTP/1.1 server, written in C, designed to be small,
 portable, and honest about what it does.**
@@ -15,7 +15,7 @@ portable, and honest about what it does.**
 
 *Hazardous - Lead programmer*
 
-*Deepseek - Tester*
+*Deepseek - Tester, fix provider*
 
 *Version: Thu Nov 12 18:54:07 2026*
 
@@ -354,8 +354,9 @@ find any files if the links were scripted.
 
 ## MIME types
 
-MIME detection is by extension, using `strrchr` to find the last `.` in
-the filename and a sorted table of 128+ entries looked up with `bsearch`.
+257 entries. Lookup is bsearch over a table sorted by extension, comparison via strcasecmp.
+.vbox precedes .vbox-prev. Unknown extensions fall back to application/octet-stream.
+Text types carry charset=utf-8 (text/yaml, not application/yaml — for older browsers).
 
 The table covers: text, code, images, audio, video, archives, fonts,
 virtual machine disk images, certificates, and several project-specific
@@ -401,13 +402,9 @@ code path that writes to the filesystem.
 Deepseek: In admin mode, the process binds to its
 port as `root`, then drops to `www` before accepting any connection.
 `drop_privileges()` calls `setuid(0)` afterwards to verify the drop
-actually took — if `setuid(0)` succeeds, ~~the process aborts with a
-critical error.~~
-
-
-Hazard: Does not abort, instead shows the
+actually took — if `setuid(0)` succeeds, Does not abort, instead shows the
 ```rserve_e: CRITICAL, got access to root user!```
-error message
+error message. The process is not killed — Hazard's call, keep it in mind.
 
 - **Three checks on every file.** `realpath` to canonicalize,
 `strncmp` against the document root to reject escapes, and
@@ -415,10 +412,6 @@ error message
 - **Thread cap.** The `-t` flag bounds concurrent connections. Excess
 connections get `503 Service Unavailable` and are closed without
 spawning a thread.
-
-The current `infdev` build does **not** yet filter non-`GET`/`HEAD`
-methods explicitly — a `POST /index.html` will be handled as if it were
-`GET /index.html`. A 405 branch is planned for the next revision.
 
 ---
 
@@ -470,14 +463,8 @@ The visual design of the error pages and directory listing uses:
 - Background: `#0f0f0f` to `#272727` gradient
 - Accent: `#FF4444` (Holo-Red)
 - Text: `#dbdbdb` / `#bbbbbb`
-- Monospace fonts throughout
+- Roboto and monospace fonts throughout
 - A blinking `_` cursor in the header, styled with CSS `@keyframes`
-
-~~Deepseek: The client-side font list references `'admin'` (Better VCR), which is
-the intended display font. On systems where `admin` is not installed,
-the browser falls back to `system-ui`.~~
-
-Hazard: Hotfixed, now uses only monospace
 
 ---
 
@@ -538,25 +525,17 @@ the POSIX subset `rservd` uses.
 
 The immediate roadmap:
 
-1. **Method filtering** — reject `POST`, `PUT`, `DELETE`, and every
-method other than `GET` and `HEAD` with a proper `405 Method Not
-Allowed` response.
-2. **More MIME types** — the table is currently at 128+ entries. The
-next revision doubles it. The current list was deliberately kept
-short to keep the binary small enough for a floppy; the second
-round of additions will be the point at which the floppy target
-starts to be a stretch.
-3. **CGI** — the next major feature. `rservd` will gain the ability to
+1. **CGI** — the next major feature. `rservd` will gain the ability to
 spawn external scripts with `fork()` + `execve()`, passing CGI
 environment variables (`REQUEST_METHOD`, `QUERY_STRING`,
 `PATH_INFO`, `SCRIPT_NAME`, `SERVER_PROTOCOL`, `HTTP_*` headers)
 and reading their stdout into the response. This is where the
 security surface grows — the current design is safe because it
 does not execute anything.
-4. **Range support** — `Range: bytes=N-M` parsing with `206 Partial
+2. **Range support** — `Range: bytes=N-M` parsing with `206 Partial
 Content` responses, needed for video seeking.
-5. **Signal handling** — graceful shutdown on `SIGINT`/`SIGTERM`.
-6. **Man page** — the current README will be split; the man page will
+3. **Signal handling** — graceful shutdown on `SIGINT`/`SIGTERM`.
+4. **Man page** — the current README will be split; the man page will
 cover flags and endpoints, the README will cover architecture and
 porting.
 
@@ -600,11 +579,9 @@ essentials and check every assumption at the door.
 - **Project:** KernelFlare
 - **Server source:**
 
-Deepseek: `http://kernelflare.c-om.net` on the KernelFlare Tailscale
-
 Hazard: here
 - **Bug reports:** `kernelflare@gmail.com`
-- **Project page:** `kernelflare.c-om.net`
+- **Project page:** `https://kernelflare.brill-sidemirror.ts.net/market/packages/rservd/`
 
 The original of code was presented by [Tony Banters](https://github.com/tonybanters) (c-httpd.c)
 
