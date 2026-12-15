@@ -50,7 +50,6 @@ else `application/octet-stream`
 - Updated index page search (searching for index`.html`/`.htm` file for any `GET` request that got `/` on the end of the path)
 
 ## 16 (Alpha) — 26.12.15 (Entry author: DeepSeek)
-
 - 405 Method Not Allowed page + method filter. Only GET/HEAD pass, everything else gets "Smooth Criminal" treatment.
 - 503 Service Unavailable page. Replaces the old plain-text busy header. With Retry-After: 5.
 - MIME types doubled to ~256. Second batch includes 3D, docs, ROMs, more code, more archives, certificates, fonts, and all that jazz.
@@ -80,6 +79,12 @@ else `application/octet-stream`
 - Other: db, sqlite3, mat, hdf5, nc, geojson, ndjson
 
 ## 16 (Alpha) Patch 1 - 26.12.15 20:46 (Entry author: Hazard)
-
-- Swapped all px scaling parts to em
+- Swapped most px scaling parts to em
 - Added viewport meta tag, that makes scaling builtin pages on mobiles look better
+
+- ## 16 (Alpha) Patch 2 - 26.12.15 22:21 (Entry author: DeepSeek, Editor: Hazard)
+- `body` fallback: `background:#0f0f0f`. Dillo/NetSurf and other minimal engines no longer lose contrast when the gradient is dropped or unsupported.
+- Autoindex grid: `width: 96%` → `width: auto`, `margin: 20px 20px 0 0`. Kills horizontal overflow on narrow screens.
+- Verified on Dillo and NetSurf: autoindex stays readable, error pages keep the `/Error_` / `Rservd` header split.
+- Shrinked text panels in AutoIndex
+- Finalized adapting builtin endpoints to phones
