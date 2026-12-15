@@ -80,3 +80,6 @@ else `application/octet-stream`
 - Other: db, sqlite3, mat, hdf5, nc, geojson, ndjson
 
 ## 16 (Alpha) Patch 1 - 26.12.15 20:46 (Entry author: Hazard)
+
+- Swapped all px scaling parts to em
+- Added viewport meta tag, that makes scaling builtin pages on mobiles look better
