@@ -1,4 +1,4 @@
-#Original: `c-httpd` from [tonybanters](https://github.com/tonybanters) | [video](https://youtu.be/RwSv24LpRJ0?si=MC1ws1APdFYt0Hc2) 
+#Original: `c-httpd` from [tonybanters](https://github.com/tonybanters) | [video](https://youtu.be/RwSv24LpRJ0?si=MC1ws1APdFYt0Hc2)  (Entry author: Hazard)
 -----
 - Serving pages (`socket()`, `bind()`, `listen()`, `accept()`, `read()`, `stat()`, `open()`)
 - Path traversal fix (`the /.. bug`, `Fixing it with strstr`)
@@ -9,7 +9,7 @@
 - `/` index file (`/index.html`)
 - Accepts `GET` request
 
-#INFDEV: `rservd` - 26.11.14
+#INFDEV: `rservd` - 26.11.14 (Entry author: Hazard)
 -----
 - Program name (retro server daemon)
 - Directory listing
@@ -49,7 +49,7 @@ else `application/octet-stream`
 - Enchanced security (more about it in current SECURITY.md file)
 - Updated index page search (searching for index`.html`/`.htm` file for any `GET` request that got `/` on the end of the path)
 
-## #16 (Alpha) — 26.12.15 (This entry author: DeepSeek)
+## 16 (Alpha) — 26.12.15 (Entry author: DeepSeek)
 
 - 405 Method Not Allowed page + method filter. Only GET/HEAD pass, everything else gets "Smooth Criminal" treatment.
 - 503 Service Unavailable page. Replaces the old plain-text busy header. With Retry-After: 5.
@@ -78,3 +78,5 @@ else `application/octet-stream`
 - Disk/VM: dmg, appimage, elf, exe, dll, iso, qcow, vdi, vhd
 - Fonts: bdf, eot, otf, ttf, woff, woff2
 - Other: db, sqlite3, mat, hdf5, nc, geojson, ndjson
+
+## 16 (Alpha) Patch 1 - 26.12.15 20:46 (Entry author: Hazard)
