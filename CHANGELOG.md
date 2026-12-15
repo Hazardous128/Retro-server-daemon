@@ -82,7 +82,7 @@ else `application/octet-stream`
 - Swapped most px scaling parts to em
 - Added viewport meta tag, that makes scaling builtin pages on mobiles look better
 
-- ## 16 (Alpha) Patch 2 - 26.12.15 22:21 (Entry author: DeepSeek, Editor: Hazard)
+## 16 (Alpha) Patch 2 - 26.12.15 22:21 (Entry author: DeepSeek, Editor: Hazard)
 - `body` fallback: `background:#0f0f0f`. Dillo/NetSurf and other minimal engines no longer lose contrast when the gradient is dropped or unsupported.
 - Autoindex grid: `width: 96%` → `width: auto`, `margin: 20px 20px 0 0`. Kills horizontal overflow on narrow screens.
 - Verified on Dillo and NetSurf: autoindex stays readable, error pages keep the `/Error_` / `Rservd` header split.
