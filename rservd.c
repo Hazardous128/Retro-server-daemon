@@ -580,7 +580,7 @@ void *handle_client(void *arg) {
             "</head>"
             "<body>"
             "<header>"
-            "<div class=\"type\"><h2>/about:server<span id=\"blink\" class=\"blink\">_</span></h2></div>"
+            "<div class=\"type\"><h2>/about:server<span class=\"blink\">_</span></h2></div>"
             "<h2 class=\"label\">Rservd</h2>"
             "</header>"
             "<div class=\"textpane\">Running system stats</div>"
