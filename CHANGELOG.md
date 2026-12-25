@@ -1,4 +1,4 @@
-#Original: `c-httpd` from [tonybanters](https://github.com/tonybanters) | [video](https://youtu.be/RwSv24LpRJ0?si=MC1ws1APdFYt0Hc2)  (Entry author: Hazard)
+# Original: `c-httpd` from [tonybanters](https://github.com/tonybanters) | [video](https://youtu.be/RwSv24LpRJ0?si=MC1ws1APdFYt0Hc2)  (Entry author: Hazard)
 -----
 - Serving pages (`socket()`, `bind()`, `listen()`, `accept()`, `read()`, `stat()`, `open()`)
 - Path traversal fix (`the /.. bug`, `Fixing it with strstr`)
@@ -9,7 +9,7 @@
 - `/` index file (`/index.html`)
 - Accepts `GET` request
 
-#INFDEV: `rservd` - 26.11.14 (Entry author: Hazard)
+# INFDEV: `rservd` - 26.11.14 (Entry author: Hazard)
 -----
 - Program name (retro server daemon)
 - Directory listing
@@ -49,7 +49,7 @@ else `application/octet-stream`
 - Enchanced security (more about it in current SECURITY.md file)
 - Updated index page search (searching for index`.html`/`.htm` file for any `GET` request that got `/` on the end of the path)
 
-## 16 (Alpha) — 26.12.15 (Entry author: DeepSeek)
+# 16 (Alpha) — 26.12.15 (Entry author: DeepSeek)
 - 405 Method Not Allowed page + method filter. Only GET/HEAD pass, everything else gets "Smooth Criminal" treatment.
 - 503 Service Unavailable page. Replaces the old plain-text busy header. With Retry-After: 5.
 - MIME types doubled to ~256. Second batch includes 3D, docs, ROMs, more code, more archives, certificates, fonts, and all that jazz.
@@ -88,7 +88,7 @@ else `application/octet-stream`
 - Verified on Dillo and NetSurf: autoindex stays readable, error pages keep the `/Error_` / `Rservd` header split.
 - Shrinked text panels in AutoIndex
 - Finalized adapting builtin endpoints to phones
-- - Deduplicated CSS: removed the repeated h2 rule (and the stray no-newline string concat) in error pages and /about:server. /about:server no longer has a dead monospace h2 overridden by the global h2.
+- Deduplicated CSS: removed the repeated h2 rule (and the stray no-newline string concat) in error pages and /about:server. /about:server no longer has a dead monospace h2 overridden by the global h2.
 - Unified 403/503/405 with 404: body padding/margin, header height and Rservd label now in em instead of px. Error pages scale consistently with system font size.
 - Reduced .pane h2 left offset in error pages and /about:server so titles don't start mid-screen on narrow viewports.
 - Cleanup: removed dead .pane img rule and unused id="blink" from /about:server.
